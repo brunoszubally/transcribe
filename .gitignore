@@ -26,6 +26,9 @@ wheels/
 .installed.cfg
 *.egg
 
+# Uploads
+uploads/
+
 # Audio files
 audio_files/*.mp3
 audio_files/*.wav

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Transcription Tool - Magyar</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Audio Transcription Tool</h1>
+            <p class="subtitle">Magyar nyelvű hanganyagok automatikus átírása</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Upload Section -->
+            <section id="upload-section" class="card">
+                <h2>📤 Excel Fájl Feltöltése</h2>
+                <p class="info">Tölts fel egy Excel fájlt két oszloppal: <code>name</code> (hanganyag neve) és <code>url</code> (letöltési link)</p>
+
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📁</div>
+                    <p>Húzd ide a fájlt vagy kattints a tallózáshoz</p>
+                    <input type="file" id="file-input" accept=".xlsx,.xls" hidden>
+                    <button class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+                        Fájl kiválasztása
+                    </button>
+                </div>
+
+                <div id="file-info" class="file-info hidden">
+                    <p>Kiválasztott fájl: <strong id="file-name"></strong></p>
+                    <button class="btn btn-success" id="upload-btn">Feltöltés és Feldolgozás</button>
+                    <button class="btn btn-secondary" onclick="resetUpload()">Mégse</button>
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progress-section" class="card hidden">
+                <h2>⚙️ Feldolgozás</h2>
+
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="progress-text">0%</p>
+                </div>
+
+                <div class="status-info">
+                    <div class="status-item">
+                        <span class="label">Aktuális:</span>
+                        <span id="current-name" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Lépés:</span>
+                        <span id="current-step" class="value">-</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Feldolgozott:</span>
+                        <span id="processed-count" class="value">0 / 0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Sikeres:</span>
+                        <span id="success-count" class="value success">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="label">Sikertelen:</span>
+                        <span id="failed-count" class="value error">0</span>
+                    </div>
+                </div>
+
+                <div id="errors-container" class="errors-container hidden">
+                    <h3>⚠️ Hibák:</h3>
+                    <ul id="errors-list"></ul>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="card hidden">
+                <h2>✅ Kész!</h2>
+                <p class="success-message">A feldolgozás sikeresen befejeződött!</p>
+
+                <div class="results-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-processed">0</div>
+                        <div class="stat-label">Összesen feldolgozott</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-number" id="total-success">0</div>
+                        <div class="stat-label">Sikeres</div>
+                    </div>
+                    <div class="stat-card error">
+                        <div class="stat-number" id="total-failed">0</div>
+                        <div class="stat-label">Sikertelen</div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-success btn-large" id="download-btn">
+                        📥 Transzkripciók Letöltése (ZIP)
+                    </button>
+                    <button class="btn btn-secondary" onclick="resetAll()">
+                        🔄 Új Feldolgozás
+                    </button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="error-section" class="card hidden">
+                <h2>❌ Hiba</h2>
+                <p class="error-message" id="error-message"></p>
+                <button class="btn btn-secondary" onclick="resetAll()">Újra</button>
+            </section>
+        </div>
+
+        <footer>
+            <p>Powered by ElevenLabs API | Magyar nyelvű transzkripció</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

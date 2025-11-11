@@ -1,14 +1,27 @@
 # Audio Transcription Tool 🎵
 
-Magyar nyelvű hanganyagok automatikus átírása ElevenLabs API segítségével.
+Magyar nyelvű hanganyagok automatikus átírása ElevenLabs API segítségével - Webes alkalmazás
 
 ## Funkciók
 
+- 🌐 Böngészőből használható webes felület
+- 📤 Drag & drop Excel fájl feltöltés
 - 📊 Excel fájl beolvasása hanganyag névvel és URL-lel
 - ⬇️ MP3 fájlok automatikus letöltése
 - 🎙️ Magyar nyelvű transzkripció ElevenLabs API-val
-- 💾 Transzkripciók mentése hanganyag név szerint
+- 📈 Valós idejű progress tracking
+- 💾 Transzkripciók letöltése ZIP fájlban
 - ✅ Duplikáció elkerülés (már letöltött/transzkribált fájlok átugrása)
+- 🎨 Modern, reszponzív UI
+
+## Screenshots
+
+A webes felület tartalmaz:
+- Excel fájl feltöltő felület drag & drop támogatással
+- Valós idejű progress bar
+- Részletes státusz információk (aktuális fájl, lépés, sikeres/sikertelen)
+- Összesítő statisztikák
+- ZIP letöltés az összes transzkripciós fájllal
 
 ## Telepítés
 
@@ -45,9 +58,25 @@ pip install -r requirements.txt
    ELEVENLABS_API_KEY=your_actual_api_key_here
    ```
 
-## Használat
+## Használat (Webes alkalmazás)
 
-### Excel fájl formátum
+### 1. Szerver indítása
+
+```bash
+python app.py
+```
+
+A szerver elindul a `http://localhost:5000` címen.
+
+### 2. Böngészőben megnyitás
+
+Nyisd meg a böngészőt és navigálj a következő címre:
+
+```
+http://localhost:5000
+```
+
+### 3. Excel fájl feltöltése
 
 Az Excel fájlnak két oszlopot kell tartalmaznia:
 
@@ -57,103 +86,50 @@ Az Excel fájlnak két oszlopot kell tartalmaznia:
 | Hanganyag_2 | https://example.com/audio2.mp3 |
 | Podcast_Epizód_5 | https://example.com/podcast5.mp3 |
 
-Lásd: `template.xlsx` példa fájl
+Használd a `template.xlsx` példa fájlt!
 
-### Script futtatása
+### 4. Feldolgozás
+
+1. Tölts fel egy Excel fájlt (drag & drop vagy kattintással)
+2. Kattints a "Feltöltés és Feldolgozás" gombra
+3. Kövesd a valós idejű progress bar-t
+4. Amikor kész, töltsd le a ZIP fájlt az összes transzkripciós szöveggel
+
+### API Endpoints
+
+A backend a következő API endpointokat biztosítja:
+
+- `POST /api/upload` - Excel fájl feltöltése
+- `GET /api/status/<job_id>` - Feldolgozás státusza
+- `GET /api/download/<job_id>` - Transzkripciók letöltése ZIP-ben
+- `GET /api/health` - Szerver health check
+
+## CLI használat (Alternatíva)
+
+Ha szeretnéd command line-ból használni:
 
 ```bash
 python transcribe_audio.py your_audio_list.xlsx
 ```
 
-Példa:
-```bash
-python transcribe_audio.py template.xlsx
-```
-
-### Kimenet
-
-A script két mappát használ:
-
+A kimenet:
 - `audio_files/` - Letöltött MP3 fájlok
 - `transcriptions/` - Magyar nyelvű transzkripciók (.txt fájlok)
-
-Minden hanganyaghoz egy-egy .txt fájl készül ugyanazzal a névvel.
-
-## Példa kimenet
-
-```
-============================================================
-🎵 Audio Transcription Tool - Hungarian
-============================================================
-
-📖 Reading Excel file: audio_list.xlsx
-✓ Excel file loaded: 3 rows found
-
-🔑 Initializing ElevenLabs client...
-✓ Client initialized
-
-🔄 Processing 3 audio files...
-
-[1/3] Processing: Hanganyag_1
-  URL: https://example.com/audio1.mp3
-  ⬇️  Downloading: Hanganyag_1.mp3
-  ✓ Downloaded: Hanganyag_1.mp3
-  🎙️  Transcribing: Hanganyag_1
-  ✓ Transcribed: Hanganyag_1
-
-[2/3] Processing: Hanganyag_2
-  URL: https://example.com/audio2.mp3
-  ⏭️  Already downloaded: Hanganyag_2.mp3
-  ⏭️  Already transcribed: Hanganyag_2
-
-[3/3] Processing: Podcast_Epizód_5
-  URL: https://example.com/podcast5.mp3
-  ⬇️  Downloading: Podcast_Epizód_5.mp3
-  ✓ Downloaded: Podcast_Epizód_5.mp3
-  🎙️  Transcribing: Podcast_Epizód_5
-  ✓ Transcribed: Podcast_Epizód_5
-
-============================================================
-📊 Processing Complete!
-============================================================
-✓ Successful: 3
-❌ Errors: 0
-📁 Audio files: audio_files/
-📄 Transcriptions: transcriptions/
-============================================================
-```
-
-## Hibaelhárítás
-
-### API kulcs hiba
-
-```
-❌ Error: ELEVENLABS_API_KEY not found in .env file
-```
-
-**Megoldás**: Ellenőrizd, hogy létrehoztad-e a `.env` fájlt és beállítottad az API kulcsot.
-
-### Excel oszlopok hiányoznak
-
-```
-❌ Error: Excel must have 'name' and 'url' columns
-```
-
-**Megoldás**: Győződj meg róla, hogy az Excel fájl tartalmazza a `name` és `url` oszlopokat.
-
-### Letöltési hiba
-
-**Megoldás**:
-- Ellenőrizd az URL-t
-- Győződj meg róla, hogy az URL elérhető és valódi MP3 fájlra mutat
 
 ## Projekt struktúra
 
 ```
 transcribe/
+├── static/                # Frontend assets
+│   ├── style.css         # Modern CSS styling
+│   └── app.js            # JavaScript logic
+├── templates/            # HTML templates
+│   └── index.html        # Main page
+├── uploads/              # Feltöltött Excel fájlok (gitignore-olva)
 ├── audio_files/          # Letöltött MP3 fájlok (gitignore-olva)
 ├── transcriptions/       # Transzkripciók (gitignore-olva)
-├── transcribe_audio.py   # Fő script
+├── app.py                # Flask backend API
+├── transcribe_audio.py   # CLI script (opcionális)
 ├── requirements.txt      # Python függőségek
 ├── template.xlsx         # Példa Excel fájl
 ├── .env.example          # API kulcs példa
@@ -162,13 +138,107 @@ transcribe/
 └── README.md            # Ez a fájl
 ```
 
+## Technológiák
+
+### Backend
+- **Flask** - Python web framework
+- **Flask-CORS** - Cross-origin resource sharing
+- **Pandas** - Excel fájl kezelés
+- **ElevenLabs API** - Audio transzkripció
+- **Requests** - HTTP letöltések
+
+### Frontend
+- **HTML5** - Struktura
+- **CSS3** - Modern, responsive design (gradientek, animációk)
+- **Vanilla JavaScript** - Logika (fetch API, DOM manipuláció)
+- **Drag & Drop API** - Fájl feltöltés
+
+## Funkciók részletesen
+
+### Webes felület
+- ✅ Drag & drop fájl feltöltés
+- ✅ Valós idejű progress tracking (1 másodpercenként frissül)
+- ✅ Részletes státusz információk
+- ✅ Hibaüzenetek megjelenítése
+- ✅ ZIP letöltés az összes transzkripciós fájllal
+- ✅ Reszponzív design (mobil támogatás)
+- ✅ Modern gradient UI
+
+### Backend
+- ✅ Multi-threading (háttérben fut a feldolgozás)
+- ✅ In-memory job tracking
+- ✅ API key validáció
+- ✅ Biztonságos fájlnév kezelés
+- ✅ Rate limiting védelem
+
+## Hibaelhárítás
+
+### API kulcs hiba
+
+Ha a webes felületen hibaüzenetet látsz:
+```
+ElevenLabs API kulcs nincs beállítva
+```
+
+**Megoldás**: Ellenőrizd, hogy létrehoztad-e a `.env` fájlt és beállítottad az API kulcsot.
+
+### Szerver nem indul
+
+```bash
+# Ellenőrizd a portot (5000 már használatban van?)
+lsof -i :5000
+
+# Vagy használj másik portot
+flask run --port 5001
+```
+
+### Excel oszlopok hiányoznak
+
+**Megoldás**: Győződj meg róla, hogy az Excel fájl tartalmazza a `name` és `url` oszlopokat.
+
+### Letöltési hiba
+
+**Megoldás**:
+- Ellenőrizd az URL-t
+- Győződj meg róla, hogy az URL elérhető és valódi MP3 fájlra mutat
+- Ellenőrizd a hálózati kapcsolatot
+
+## Biztonság
+
+- API kulcsok `.env` fájlban tárolva (nem kerül git-be)
+- CORS beállítva
+- Fájlnév sanitizálás
+- Max file size limit (16MB)
+- Csak `.xlsx` és `.xls` fájlok engedélyezettek
+
+## Teljesítmény
+
+- Háttérben fut a feldolgozás (nem blokkolja a UI-t)
+- Valós idejű státusz frissítések
+- ZIP fájl in-memory generálás
+- Rate limiting védelem (0.5s delay fájlok között)
+
 ## Megjegyzések
 
-- A script automatikusan átugorja a már letöltött és transzkribált fájlokat
+- A feldolgozás háttérben fut, nem blokkolja a böngészőt
 - A fájlnevek automatikusan megtisztítódnak az érvénytelen karakterektől
 - A transzkripció magyar nyelven történik (ElevenLabs Whisper modell, `hu` nyelv)
-- Kisebb késleltetés van a kérések között a rate limiting elkerülése érdekében
+- A már letöltött/transzkribált fájlok automatikusan átugrásra kerülnek
+- A ZIP fájl tartalmazza az összes sikeres transzkripciós szöveget
+
+## Fejlesztési lehetőségek
+
+- [ ] WebSocket support (még gyorsabb real-time update)
+- [ ] Több nyelv támogatása
+- [ ] Batch processing több Excel fájlhoz
+- [ ] Audio file preview
+- [ ] History/logs megtekintés
+- [ ] Export különböző formátumokban (PDF, DOCX)
 
 ## Licenc
 
 MIT
+
+---
+
+**Készítve ❤️-tel | Powered by ElevenLabs API**
